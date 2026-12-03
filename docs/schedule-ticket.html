@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXT MOVE JAPAN — メディア開発スケジュール</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#151515;--muted:#666;--line:#dedede;--paper:#fff;--soft:#f6f6f4;--orange:#ff6002;--pale:#fff0e7;--blue:#236bb5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.75 "Noto Sans JP",sans-serif}
+a{color:inherit}
+.shell{max-width:1380px;margin:auto;padding:0 clamp(20px,4vw,56px)}
+.hero{background:var(--ink);color:#fff;border-top:4px solid var(--orange)}
+.hero .shell{padding-top:42px;padding-bottom:42px}
+.eyebrow{font:800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;color:var(--orange)}
+h1{font-size:clamp(28px,3.4vw,46px);line-height:1.35;margin:12px 0 14px;font-weight:900;letter-spacing:-.03em}
+.lead{max-width:850px;margin:0;color:#e1e1e1;font-size:15px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-meta div{min-width:180px;border:1px solid #555;padding:12px 16px}
+.hero-meta span{display:block;color:#aaa;font-size:11px;font-weight:700}
+.hero-meta strong{display:block;font:800 22px/1.3 "Barlow Condensed","Noto Sans JP",sans-serif}
+.hero-meta .accent{border-color:var(--orange);background:#251b16}
+.hero-meta .accent strong{color:var(--orange)}
+.hero-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;font-size:12px;font-weight:700}
+.hero-links a{color:#fff;text-underline-offset:4px}
+.hero-links a:hover{color:var(--orange)}
+main{padding-bottom:64px}
+section{padding-top:40px}
+.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:15px}
+.section-head .number{color:var(--orange);font:800 17px "Barlow Condensed",sans-serif}
+h2{font-size:23px;line-height:1.4;margin:0;font-weight:900}
+.intro{color:var(--muted);margin:0 0 20px}
+.fact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fact{background:var(--soft);border-top:3px solid var(--ink);padding:18px 20px}
+.fact b{display:block;font-size:13px;margin-bottom:7px}
+.fact p{margin:0;color:#4b4b4b;font-size:12.5px}
+.fact.ready{border-top-color:var(--orange)}
+.fact.pending{border-top-color:#b0b0b0}
+.callout{background:var(--pale);border-left:4px solid var(--orange);padding:15px 18px;margin-top:16px;font-size:13px}
+.callout strong{font-weight:900}
+.timeline{border:1px solid var(--line);overflow-x:auto}
+.timeline-inner{min-width:1010px}
+.weeks,.phase{display:grid;grid-template-columns:250px repeat(12,minmax(0,1fr))}
+.weeks{background:var(--ink);color:#fff;font:700 11px/1.35 "Barlow Condensed","Noto Sans JP",sans-serif;text-align:center}
+.weeks div{padding:10px 2px;border-right:1px solid #3a3a3a}
+.weeks .corner{text-align:left;padding-left:18px;font:700 11px/1.35 "Noto Sans JP",sans-serif}
+.weeks .holiday{background:#3e3e3e}
+.phase{position:relative;min-height:62px;border-top:1px solid var(--line);align-items:center;background:repeating-linear-gradient(to right,transparent 0,transparent calc((100% - 250px)/12 - 1px),var(--line) calc((100% - 250px)/12 - 1px),var(--line) calc((100% - 250px)/12));background-size:calc(100% - 250px) 100%;background-position:250px 0;background-repeat:no-repeat}
+.phase:nth-child(odd){background-color:#fbfbfa}
+.phase .label{grid-column:1;z-index:2;align-self:stretch;background:inherit;border-right:2px solid var(--ink);padding:9px 14px;display:flex;flex-direction:column;justify-content:center}
+.label b{font-size:12px;line-height:1.35}
+.label small{font-size:10.5px;color:var(--muted);line-height:1.4}
+.bar{grid-row:1;z-index:1;align-self:center;margin:0 3px;border-radius:2px;background:var(--orange);color:#fff;min-height:27px;display:flex;align-items:center;padding:4px 8px;font-size:10px;font-weight:700;line-height:1.25}
+.bar.blue{background:var(--blue)}
+.bar.dark{background:#333}
+.bar.gray{background:#777}
+.bar.outline{background:#fff;color:var(--ink);border:2px dashed var(--ink)}
+.holiday-mark{grid-column:5;grid-row:1;z-index:0;align-self:stretch;background:repeating-linear-gradient(135deg,#eee,#eee 5px,#fafafa 5px,#fafafa 10px)}
+.milestones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.milestone{border:1px solid var(--line);padding:14px 16px;min-height:104px}
+.milestone time{display:block;color:var(--orange);font:800 20px "Barlow Condensed","Noto Sans JP",sans-serif}
+.milestone b{display:block;font-size:12px;line-height:1.45}
+.milestone small{color:var(--muted);font-size:11px}
+.milestone.release{background:var(--ink);color:#fff;border-color:var(--ink)}
+.milestone.release small{color:#ccc}
+.gate-list{display:grid;gap:0;border-top:2px solid var(--ink)}
+.gate{display:grid;grid-template-columns:125px 1fr;gap:16px;border-bottom:1px solid var(--line);padding:13px 0}
+.gate time{font-weight:900;color:var(--orange);white-space:nowrap}
+.gate b{font-size:13px}
+.gate p{margin:3px 0 0;color:#555;font-size:12.5px}
+.deps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dep{border:1px solid var(--line);padding:16px 18px}
+.dep b{font-size:13px}
+.dep p{font-size:12.5px;color:#555;margin:6px 0 0}
+.footnote{font-size:12px;color:#666;margin-top:16px}
+@media(max-width:780px){
+ .hero .shell{padding-top:30px;padding-bottom:32px}
+ .fact-grid,.deps{grid-template-columns:1fr}
+ .milestones{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gate{grid-template-columns:90px 1fr;gap:10px}
+ .section-head{gap:10px}
+ section{padding-top:32px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="shell">
+    <div class="eyebrow">MEDIA / TICKET PLATFORM · REVISED 2026.12.03</div>
+    <h1>NEXT MOVE JAPAN<br>メディア開発スケジュール</h1>
+    <p class="lead">プロトタイプとDB設計を起点に、動く申込基盤から決済・団体運用へ進める計画。2026年12月3日時点のリポジトリで確認できる進捗を反映した暫定日程です。</p>
+    <div class="hero-meta">
+      <div><span>計画の起点</span><strong>2026.12.03</strong></div>
+      <div><span>無料申込の検証目標</span><strong>2027.01.15</strong></div>
+      <div class="accent"><span>実決済を含む公開目安</span><strong>2027.02.25</strong></div>
+    </div>
+    <div class="hero-links">
+      <a href="./implementation-plan.md" target="_blank" rel="noopener">実装計画 ↗</a>
+      <a href="./db-design.md" target="_blank" rel="noopener">DB設計 ↗</a>
+      <a href="./ticket/" target="_blank" rel="noopener">画面プロトタイプ ↗</a>
+      <a href="./project.html#schedule-lp" target="_top">HPスケジュール ↗</a>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section aria-labelledby="status-title">
+    <div class="section-head"><span class="number">01</span><h2 id="status-title">現在地</h2></div>
+    <div class="fact-grid">
+      <div class="fact ready"><b>画面・デザイン</b><p>GitHub Pages の <code>docs/ticket/</code> に画面プロトタイプあり。実データ・認証・決済との接続は未確認。</p></div>
+      <div class="fact ready"><b>DB・実装方針</b><p>Prismaドラフト v0.5 と Hono / HonoX / Cloudflare の実装計画あり。実DBへの適用と稼働環境は未確認。</p></div>
+      <div class="fact pending"><b>決定待ち</b><p>初回公開範囲、公開する個人情報、Stripeの契約・入金主体、返金条件、担当者の稼働を確定する。</p></div>
+    </div>
+    <div class="callout"><strong>日付の扱い：</strong>旧計画の「2026/12/24 決済以外完成」「2027/1/28 実決済公開」は現状の完了見込みとして扱いません。2/25 は下記の前提が揃った場合の計画目安で、確約日ではありません。</div>
+  </section>
+
+  <section aria-labelledby="timeline-title">
+    <div class="section-head"><span class="number">02</span><h2 id="timeline-title">工程表</h2></div>
+    <p class="intro">1列＝1週。年末年始（12/28〜1/3）は実作業を見込まず、各工程の終わりに動作確認を置きます。横にスクロールできます。</p>
+    <div class="timeline" role="img" aria-label="2026年12月7日から2027年2月25日までのメディア開発工程表">
+      <div class="timeline-inner">
+        <div class="weeks">
+          <div class="corner">工程 / 週の始まり</div>
+          <div>12/7</div><div>12/14</div><div>12/21</div><div class="holiday">12/28<br>休止</div>
+          <div>1/4</div><div>1/11</div><div>1/18</div><div>1/25</div>
+          <div>2/1</div><div>2/8</div><div>2/15</div><div>2/22</div>
+        </div>
+        <div class="phase"><div class="label"><b>仕様・責任分担の確定</b><small>12/3〜12/11 · Dev + Biz</small></div><div class="holiday-mark"></div><div class="bar outline" style="grid-column:2/3">公開範囲・決済条件</div></div>
+        <div class="phase"><div class="label"><b>技術接続の検証</b><small>12/7〜12/11 · Dev</small></div><div class="holiday-mark"></div><div class="bar blue" style="grid-column:2/3">Workers / DB / 認証</div></div>
+        <div class="phase"><div class="label"><b>DB・認証・権限の土台</b><small>12/14〜12/25 · Dev</small></div><div class="holiday-mark"></div><div class="bar blue" style="grid-column:3/5">制約・セッション・CI</div></div>
+        <div class="phase"><div class="label"><b>無料イベント・申込・受付</b><small>1/4〜1/15 · Dev</small></div><div class="holiday-mark"></div><div class="bar" style="grid-column:6/8">作成 → 申込 → QR受付</div></div>
+        <div class="phase"><div class="label"><b>有料申込・決済の整合性</b><small>1/18〜1/29 · Dev</small></div><div class="holiday-mark"></div><div class="bar" style="grid-column:8/10">Checkout / Webhook / 再送</div></div>
+        <div class="phase"><div class="label"><b>団体入金・運用</b><small>2/1〜2/5 · Dev + Biz</small></div><div class="holiday-mark"></div><div class="bar dark" style="grid-column:10/11">Connect / 手数料</div></div>
+        <div class="phase"><div class="label"><b>結合・受け入れテスト</b><small>2/8〜2/19 · Dev + Biz</small></div><div class="holiday-mark"></div><div class="bar gray" style="grid-column:11/13">権限・定員・決済・返金</div></div>
+        <div class="phase"><div class="label"><b>公開判定・本番準備</b><small>2/22〜2/25 · Dev + Biz</small></div><div class="holiday-mark"></div><div class="bar dark" style="grid-column:13/14">復旧手順 → 少額決済</div></div>
+      </div>
+    </div>
+    <div class="milestones">
+      <div class="milestone"><time datetime="2026-12-11">12.11 FRI</time><b>実装方式と初回範囲を確定</b><small>未決事項を担当者・期限つきで記録</small></div>
+      <div class="milestone"><time datetime="2027-01-15">01.15 FRI</time><b>無料申込の通し操作</b><small>団体作成からQR受付まで検証環境で確認</small></div>
+      <div class="milestone"><time datetime="2027-02-05">02.05 FRI</time><b>有料申込のSandbox検証</b><small>決済・Webhook・入金先・例外処理を確認</small></div>
+      <div class="milestone release"><time datetime="2027-02-25">02.25 THU</time><b>公開可否を判定</b><small>本番決済の確認後に公開。条件未達なら延期</small></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="gates-title">
+    <div class="section-head"><span class="number">03</span><h2 id="gates-title">各段階の完成条件</h2></div>
+    <div class="gate-list">
+      <div class="gate"><time datetime="2026-12-11">12/11</time><div><b>接続検証</b><p>Workers上で画面・API・DBの読み書き・ログインを動かし、技術選定を確定する。</p></div></div>
+      <div class="gate"><time datetime="2026-12-25">12/25</time><div><b>安全性の土台</b><p>1イベント1枚の制約、団体権限、非公開情報、入力検証、CIを実DBと検証環境で確認する。</p></div></div>
+      <div class="gate"><time datetime="2027-01-15">1/15</time><div><b>無料申込フロー</b><p>団体がイベントと価格枠を公開し、本人が無料枠へ申し込み、QRで受付できる。</p></div></div>
+      <div class="gate"><time datetime="2027-02-05">2/5</time><div><b>有料申込フロー</b><p>Sandboxで成功・中断・重複Webhook・期限切れ・返金を試し、定員と決済結果が一致する。</p></div></div>
+      <div class="gate"><time datetime="2027-02-19">2/19</time><div><b>受け入れテスト</b><p>運営・主催者・参加者の操作、入金先登録、権限、通知、CSV、復元手順を確認する。</p></div></div>
+      <div class="gate"><time datetime="2027-02-25">2/25</time><div><b>公開判定</b><p>法務文面、Stripeの本番利用、監視・停止・復旧手順、少額の本番決済を確認して公開を決める。</p></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="deps-title">
+    <div class="section-head"><span class="number">04</span><h2 id="deps-title">日程を左右する前提</h2></div>
+    <div class="deps">
+      <div class="dep"><b>初回公開の範囲</b><p>記事・フォロー・保存・一斉通知などは、この工程表の必須機能に含めていません。必須にする場合は工数と公開目安を引き直します。</p></div>
+      <div class="dep"><b>Stripe・事業上の決定</b><p>販売主体、Connect構成、手数料、キャンセル・返金条件、アカウント審査の状況を12/11までに確認します。外部審査の完了日は見込めません。</p></div>
+      <div class="dep"><b>実装体制</b><p>実装計画の26〜42実作業日は主担当1名の概算です。この日程にはレビュー・受け入れ・年末年始の余裕を加えています。担当者の稼働が異なる場合は再計算します。</p></div>
+      <div class="dep"><b>公開の判断</b><p>12/11の仕様確定または2/5の決済検証が遅れた場合は、公開日を後ろに動かします。実決済の未検証状態で有料イベントは公開しません。</p></div>
+    </div>
+    <p class="footnote">根拠：<a href="./implementation-plan.md">実装計画</a>、<a href="./db-design.md">DB設計 v0.5</a>、<a href="./backend-planning.md">要件・Stripeの検討メモ</a>。記載した日付は2026年12月3日時点の計画で、完了実績ではありません。</p>
+  </section>
+</main>
+</body>
+</html>

@@ -2,6 +2,11 @@
 
 このプロジェクトの主な変更を記録します（[Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) 準拠）。
 
+## [2026-12-03]
+
+### Changed
+- メディアの制作スケジュールを12/3時点の進捗と実装計画に合わせて引き直し、`docs/schedule-ticket.html` に分離。資料タブとトップページから新しい工程表へ案内する。
+
 ## [2026-11-19 2]
 
 ### Removed
