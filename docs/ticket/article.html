@@ -61,7 +61,7 @@ NMT.ready(function (db, ui) {
         '<p class="ar-embed__info">' + f.card(e.startAt) + ' · ' + esc(e.venueName || 'オンライン') + ' · ' + f.priceLabel(db.priceRange(e.id)) + '</p>' +
         ui.pill(db.eventBadge(e.id)) +
       '</div>' +
-      '<a class="btn btn--black" href="' + ui.url('event', { id: e.id }) + '">チケットを見る<img class="icon" src="assets/icon-arrow-btn-white.svg" alt=""></a>' +
+      '<a class="btn btn--coral" href="' + ui.url('event', { id: e.id }) + '">チケットを見る<img class="icon" src="assets/icon-arrow-btn.svg" alt=""></a>' +
     '</div>';
   }).join('');
 

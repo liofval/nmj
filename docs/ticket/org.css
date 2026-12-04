@@ -26,7 +26,7 @@
 /* ---------- 14 Dashboard ---------- */
 .dash-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 40px; padding-bottom: 32px; }
 .dash-org { display: flex; align-items: center; gap: 20px; min-width: 0; }
-.dash-org__swatch { width: 64px; height: 64px; background: var(--color-lavender); flex-shrink: 0; }
+.dash-org__swatch { width: 64px; height: 64px; background: var(--color-coral); flex-shrink: 0; }
 .dash-org__text { display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
 .dash-org__name { font-weight: 900; font-size: 32px; line-height: normal; }
 .dash-org__meta { font-size: 13px; line-height: normal; }
@@ -74,7 +74,7 @@
 .dash-list__sub { font-size: 12px; line-height: normal; color: var(--color-muted); }
 
 /* サイド: お知らせ */
-.dash-notice { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px 24px; background: var(--color-pink); border: 1.5px solid var(--color-coral); }
+.dash-notice { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px 24px; background: var(--color-pink); border: 1.5px solid var(--color-pop-pink); }
 .dash-notice__title { font-weight: 700; font-size: 15px; line-height: normal; }
 .dash-notice__text { font-size: 13px; line-height: 1.75; }
 
@@ -86,7 +86,7 @@
 .dash-recent__all:hover { text-decoration: underline; text-underline-offset: 3px; }
 .dash-recent__item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--color-line); }
 .dash-recent__avatar { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; }
-.dash-recent__avatar--pink { background: var(--color-pink); }
+.dash-recent__avatar--pink { background: var(--color-pop-pink); }
 .dash-recent__avatar--mint { background: var(--color-mint); }
 .dash-recent__avatar--coral { background: var(--color-coral); }
 .dash-recent__avatar--lavender { background: var(--color-lavender); }

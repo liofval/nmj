@@ -19,7 +19,7 @@
 <main>
   <!-- Profile -->
   <section class="wrap my-profile" aria-label="プロフィール">
-    <span class="dot bg-lavender" role="img" data-avatar></span>
+    <span class="dot bg-coral" role="img" data-avatar></span>
     <div class="my-profile__info">
       <h1 class="my-profile__name" data-name></h1>
       <p class="my-profile__links" data-links></p>
@@ -276,7 +276,7 @@ NMT.ready(function (db, ui) {
   var orgs = db.managedOrganizers();
   host.insertAdjacentHTML('beforeend', orgs.map(function (o, i) {
     var grp = o.type === 'GROUP';
-    return '<div class="my-host__row"><span class="my-host__mark bg-' + (grp ? ['lavender', 'coral', 'pink'][i % 3] : 'mint') + '"></span>' +
+    return '<div class="my-host__row"><span class="my-host__mark bg-' + (grp ? ['coral', 'lavender', 'pink'][i % 3] : 'mint') + '"></span>' +
       '<div class="my-host__text"><span class="my-host__name">' + esc(o.displayName) + (grp ? '' : '（個人）') + '</span><span class="my-host__role">' + (grp ? 'owner' : '個人主催') + '</span></div>' +
       '<a class="my-host__link" href="' + ui.url('dashboard', { org: o.slug }) + '">管理画面へ →</a></div>';
   }).join('') + '<a class="my-host__new" href="' + ui.url('groupNew') + '">＋ 新しい団体を作る</a>');

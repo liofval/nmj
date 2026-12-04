@@ -63,7 +63,7 @@
 .ci-result__sub { font-size: 14px; line-height: 1.6; }
 .ci-result--ok { background: var(--color-mint); }
 .ci-result--warn { background: var(--color-pink); }
-.ci-result--ng { background: var(--color-coral); }
+.ci-result--ng { background: var(--color-pop-pink); }
 .ci-result .cluster { margin-top: 8px; }
 .ci-form { display: flex; gap: 8px; }
 .ci-form .input { flex: 1 1 auto; min-width: 0; font-family: var(--font-mono); font-size: 16px; }
@@ -88,7 +88,7 @@
 
 /* ---------- 20 移管 ---------- */
 .tr-current { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-.tr-swatch { width: 28px; height: 28px; border-radius: 50%; background: var(--color-lavender); flex-shrink: 0; }
+.tr-swatch { width: 28px; height: 28px; border-radius: 50%; background: var(--color-coral); flex-shrink: 0; }
 .tr-points { display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.6; }
 .tr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .tr-actions__spacer { flex: 1 1 0; }
@@ -96,7 +96,7 @@
 /* ---------- 22 通報（運営） ---------- */
 .rp-table td.wrap-ok { max-width: 360px; }
 .rp-status { display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
-.rp-status--OPEN { background: var(--color-coral); }
+.rp-status--OPEN { background: var(--color-pop-pink); }
 .rp-status--RESOLVED { background: var(--color-mint); }
 .rp-status--DISMISSED { background: var(--color-gray-100); border: 1px solid var(--color-line-strong); }
 .rp-target { text-decoration: underline; text-underline-offset: 3px; }
