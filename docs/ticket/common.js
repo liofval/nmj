@@ -299,6 +299,24 @@
         } }]
       }).then(function (v) { if (v) ui.toast('通報を受け付けました。運営が確認します'); return v; });
     },
+    // 日付の選択に「カレンダーで選ぶ…」を足す。選ぶとカレンダーが開き、決めた日（YYYY-MM-DD）を onPick に渡す
+    calendarPick: function (select, onPick, min) {
+      var field = select.parentNode;
+      var input = document.createElement('input');
+      input.type = 'date'; input.className = 'date-pick'; input.tabIndex = -1;
+      input.setAttribute('aria-hidden', 'true');
+      if (min) input.min = min;
+      field.appendChild(input);
+      var prev = select.value;
+      ['focus', 'pointerdown'].forEach(function (t) { select.addEventListener(t, function () { if (select.value !== 'pick') prev = select.value; }); });
+      select.addEventListener('change', function () {
+        if (select.value !== 'pick') { prev = select.value; return; }
+        select.value = prev;
+        try { input.showPicker(); } catch (e) { input.focus(); input.click(); }
+      });
+      input.addEventListener('change', function () { if (input.value) onPick(input.value); });
+      return input;
+    },
     // リンクのコピー（10/8：シェアはリンクのコピーだけ）
     copyLink: function (href) {
       var text = href || location.href;

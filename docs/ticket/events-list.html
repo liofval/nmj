@@ -165,6 +165,7 @@ NMT.ready(function (db, ui) {
   function fillSelects() {
     var whenOpts = [['', '指定なし']].concat(Object.keys(WHEN).map(function (k) { return [k, whenLabel(k)]; }));
     if (state.date) whenOpts.push(['date', whenLabel('', state.date)]);
+    whenOpts.push(['pick', 'カレンダーで選ぶ…']);
     sel.when.innerHTML = opts(whenOpts);
     sel.area.innerHTML = opts([['', 'すべて']].concat(NMT.AREAS.map(function (a) { return [a, areaLabel(a)]; })));
     sel.genre.innerHTML = opts([['', 'すべて']].concat(genres.map(function (g) { return [g.slug, g.name]; })));
@@ -188,7 +189,11 @@ NMT.ready(function (db, ui) {
     if (k === 'when') delete state.date;
     shown = PAGE; writeUrl(); render();
   }
-  sel.when.addEventListener('change', function () { if (sel.when.value !== 'date') set('when', sel.when.value); });
+  sel.when.addEventListener('change', function () { var v = sel.when.value; if (v === 'date' || v === 'pick') return; delete state.date; fillSelects(); set('when', v); });
+  ui.calendarPick(sel.when, function (ymd) {
+    state.date = ymd; delete state.when;
+    shown = PAGE; fillSelects(); writeUrl(); render();
+  });
   ['area', 'genre', 'free', 'sort'].forEach(function (k) { sel[k].addEventListener('change', function () { set(k, sel[k].value); }); });
   var timer;
   form.q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { set('q', form.q.value.trim()); }, 250); });

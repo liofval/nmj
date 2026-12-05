@@ -129,6 +129,8 @@ button, input, select { font: inherit; color: inherit; }
 .searchbox { display: flex; align-items: stretch; width: 100%; max-width: 900px; border: 1.5px solid var(--color-black); background: var(--color-white); }
 .searchbox__field { display: flex; align-items: center; gap: 12px; padding: 18px 20px; white-space: nowrap; }
 .searchbox__field--grow { flex: 1 1 auto; min-width: 0; }
+.searchbox__field { position: relative; }
+.date-pick { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
 .searchbox__field + .searchbox__field { border-left: 1px solid var(--color-line); }
 .searchbox__input { border: 0; outline: 0; background: transparent; padding: 0; width: 100%; font-size: 15px; line-height: 1.85; }
 .searchbox__input::placeholder { color: var(--color-muted); }
