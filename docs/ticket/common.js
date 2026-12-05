@@ -312,6 +312,7 @@
       select.addEventListener('change', function () {
         if (select.value !== 'pick') { prev = select.value; return; }
         select.value = prev;
+        input.value = ''; // 前と同じ日を選び直しても change が出るように
         try { input.showPicker(); } catch (e) { input.focus(); input.click(); }
       });
       input.addEventListener('change', function () { if (input.value) onPick(input.value); });

@@ -121,7 +121,11 @@ NMT.ready(function (db, ui) {
     whenSel.value = pickedDate ? 'date' : '';
   }
   fillWhen();
-  whenSel.addEventListener('change', function () { if (whenSel.value !== 'date' && whenSel.value !== 'pick') pickedDate = ''; });
+  whenSel.addEventListener('change', function () {
+    var v = whenSel.value;
+    if (v === 'date' || v === 'pick' || !pickedDate) return;
+    pickedDate = ''; fillWhen(); whenSel.value = v;
+  });
   ui.calendarPick(whenSel, function (ymd) { pickedDate = ymd; fillWhen(); });
   areaSel.innerHTML = '<option value="">すべて</option>' + NMT.AREAS.map(function (a) {
     return '<option value="' + ui.esc(a) + '">' + ui.esc(a === 'online' ? 'オンライン' : a) + '</option>';
