@@ -142,7 +142,7 @@ NMT.ready(function (db, ui) {
   function areaLabel(a) { return a === 'online' ? 'オンライン' : a; }
   // 「今週末（10/31–11/1）」「11/1（日）」
   function whenLabel(when, date, short) {
-    if (date) return f.md(dayStart(date)) + '（' + f.wd(dayStart(date)) + '）';
+    if (date) return date.slice(0, 4) + '/' + f.md(dayStart(date)) + '（' + f.wd(dayStart(date)) + '）';
     if (!when) return '';
     if (short) return WHEN[when];
     var r = range(when);

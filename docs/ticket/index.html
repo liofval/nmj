@@ -115,7 +115,7 @@ NMT.ready(function (db, ui) {
   var pickedDate = '';
   function fillWhen() {
     var list = [['', '指定なし'], ['today', '今日'], ['weekend', '今週末'], ['month', '今月']];
-    if (pickedDate) list.push(['date', NMT.fmt.md(Date.parse(pickedDate + 'T00:00:00+09:00')) + '（' + NMT.fmt.wd(Date.parse(pickedDate + 'T00:00:00+09:00')) + '）']);
+    if (pickedDate) list.push(['date', pickedDate.slice(0, 4) + '/' + NMT.fmt.md(Date.parse(pickedDate + 'T00:00:00+09:00')) + '（' + NMT.fmt.wd(Date.parse(pickedDate + 'T00:00:00+09:00')) + '）']);
     list.push(['pick', 'カレンダーで選ぶ…']);
     whenSel.innerHTML = list.map(function (o) { return '<option value="' + o[0] + '">' + ui.esc(o[1]) + '</option>'; }).join('');
     whenSel.value = pickedDate ? 'date' : '';
