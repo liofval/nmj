@@ -26,7 +26,7 @@
 .result { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding-top: clamp(32px, 4.2vw, 60px); }
 .result__mark { font-family: var(--font-display); font-size: clamp(56px, 6.12vw, 88px); line-height: 1; }
 .result__mark--ok { color: var(--color-mint); }
-.result__mark--ng { color: var(--color-coral); }
+.result__mark--ng { color: var(--color-pop-pink); }
 .result__title { font-weight: 900; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.35; }
 .result__actions { display: flex; flex-direction: column; gap: 12px; width: min(400px, 100%); margin-top: 12px; }
 .spinner { width: 48px; height: 48px; border: 4px solid var(--color-line); border-top-color: var(--color-black); border-radius: 50%; animation: flow-spin .8s linear infinite; }
@@ -46,14 +46,14 @@
 .ev-info { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .ev-title { font-weight: 900; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.35; overflow-wrap: anywhere; }
 .ev-org { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; }
-.ev-org__icon { width: 32px; height: 32px; border-radius: 50%; background: var(--color-lavender); flex-shrink: 0; }
+.ev-org__icon { width: 32px; height: 32px; border-radius: 50%; background: var(--color-coral); flex-shrink: 0; }
 .ev-org:hover .ev-org__name { text-decoration: underline; text-underline-offset: 3px; }
 .ev-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .ev-desc { white-space: pre-wrap; overflow-wrap: anywhere; }
 .ev-q { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 12px 0; border-bottom: 1px solid var(--color-line); font-size: 15px; }
 .ev-q__label { font-weight: 700; margin-right: 4px; }
 .ev-orgcard { display: flex; align-items: center; gap: 16px; }
-.ev-orgcard__icon { width: 56px; height: 56px; border-radius: 50%; background: var(--color-lavender); flex-shrink: 0; }
+.ev-orgcard__icon { width: 56px; height: 56px; border-radius: 50%; background: var(--color-coral); flex-shrink: 0; }
 .ev-orgcard__body { flex: 1 1 auto; min-width: 0; }
 .ev-banner { margin-top: clamp(16px, 1.67vw, 24px); }
 .ev-banner a { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }

@@ -60,7 +60,7 @@
       </div>
       <a class="link-arrow" href="events.html?when=weekend">すべて見る<img class="icon" src="assets/icon-arrow-up-right.svg" alt=""></a>
     </div>
-    <div class="event-grid" data-weekend></div>
+    <div class="event-grid event-grid--scroll-sp" data-weekend></div>
   </section>
 
   <!-- Genres -->
@@ -84,7 +84,7 @@
         </div>
         <a class="link-arrow" href="media.html">記事をすべて見る<img class="icon" src="assets/icon-arrow-up-right.svg" alt=""></a>
       </div>
-      <div class="article-grid" data-journal></div>
+      <div class="article-grid article-grid--scroll-sp" data-journal></div>
     </div>
   </section>
 
@@ -112,15 +112,28 @@ NMT.ready(function (db, ui) {
   var wr = db.weekendRange();
   var form = document.querySelector('[data-top-search]');
   var whenSel = form.querySelector('[data-sel=when]'), areaSel = form.querySelector('[data-sel=area]');
-  whenSel.innerHTML = [['', '指定なし'], ['today', '今日'], ['weekend', '今週末'], ['month', '今月']].map(function (o) {
-    return '<option value="' + o[0] + '">' + ui.esc(o[1]) + '</option>';
-  }).join('');
+  var pickedDate = '';
+  function fillWhen() {
+    var list = [['', '指定なし'], ['today', '今日'], ['weekend', '今週末'], ['month', '今月']];
+    if (pickedDate) list.push(['date', pickedDate.slice(0, 4) + '/' + NMT.fmt.md(Date.parse(pickedDate + 'T00:00:00+09:00')) + '（' + NMT.fmt.wd(Date.parse(pickedDate + 'T00:00:00+09:00')) + '）']);
+    list.push(['pick', 'カレンダーで選ぶ…']);
+    whenSel.innerHTML = list.map(function (o) { return '<option value="' + o[0] + '">' + ui.esc(o[1]) + '</option>'; }).join('');
+    whenSel.value = pickedDate ? 'date' : '';
+  }
+  fillWhen();
+  whenSel.addEventListener('change', function () {
+    var v = whenSel.value;
+    if (v === 'date' || v === 'pick' || !pickedDate) return;
+    pickedDate = ''; fillWhen(); whenSel.value = v;
+  });
+  ui.calendarPick(whenSel, function (ymd) { pickedDate = ymd; fillWhen(); });
   areaSel.innerHTML = '<option value="">すべて</option>' + NMT.AREAS.map(function (a) {
     return '<option value="' + ui.esc(a) + '">' + ui.esc(a === 'online' ? 'オンライン' : a) + '</option>';
   }).join('');
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    location.href = ui.url('events', { q: form.q.value.trim(), when: whenSel.value, area: areaSel.value });
+    var w = whenSel.value === 'date' ? '' : whenSel.value;
+    location.href = ui.url('events', { q: form.q.value.trim(), when: w, date: whenSel.value === 'date' ? pickedDate : '', area: areaSel.value });
   });
 
   // THIS WEEKEND（今週末に開催する公開イベント。最大4件）

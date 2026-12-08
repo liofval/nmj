@@ -121,7 +121,7 @@ NMT.ready(function (db, ui) {
           '<h1 class="dash-org__name">' + esc(org.displayName) + (org.type === 'USER' ? '（個人）' : '') + '</h1>' +
           '<p class="dash-org__meta">@' + esc(org.slug) + ' · <a href="' + ui.url('organizer', { slug: org.slug }) + '">公開ページを見る</a></p>' +
         '</div></div>' +
-        '<a class="btn btn--black" href="' + ui.url('eventCreate', { org: org.slug }) + '">＋ イベントを作成</a>' +
+        '<a class="btn btn--coral" href="' + ui.url('eventCreate', { org: org.slug }) + '">＋ イベントを作成</a>' +
       '</section>' +
       '<section class="wrap dash-stats" aria-label="サマリー">' +
         stat('フォロワー', followers, org.type === 'USER' ? '個人はフォローされません' : '今月 +' + newFollowers) +

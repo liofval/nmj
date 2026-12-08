@@ -120,7 +120,7 @@ NMT.ready(function (db, ui) {
     var o = db.organizerById(e.organizerId), g = db.genreById(e.genreId);
     var b = db.eventBadge(e.id), mt = myTicket(), pp = u ? pendingPay() : null;
     var live = b.kind !== 'ended' && b.kind !== 'cancelled';
-    var slots = db.slotsOf(e.id), qs = db.questionsOf(e.id);
+    var slots = db.slotsOf(e.id);
     var mineIds = mt ? mt.slots.map(function (s) { return s.id; }) : [];
     var c = cta(b, mt, pp);
     var saved = db.isSaved(e.id), following = o.type === 'GROUP' && db.isFollowing(o.id);
@@ -139,14 +139,6 @@ NMT.ready(function (db, ui) {
       : esc(e.venueName || '') + (e.address ? '<br><span class="t-small">' + esc(e.address) + '</span>' : '') +
         '<br><a class="textlink t-small" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.address || e.venueName || '') + '" target="_blank" rel="noopener">地図を開く</a>';
 
-    var qRows = qs.map(function (q) {
-      var target = q.slotIds.length ? q.slotIds.map(function (sid) { var s = db.slotById(sid); return s ? s.name : ''; }).join('・') + ' を選んだ人のみ' : '';
-      return '<div class="ev-q"><span class="ev-q__label">' + esc(q.label) + '</span>' +
-        (q.isPersonalData ? '<span class="tag tag--pi">個人情報</span>' : '') +
-        (q.commonKey ? '<span class="tag">共通</span>' : '') +
-        '<span class="t-small t-muted">' + (q.required ? '必須' : '任意') + (target ? ' · ' + esc(target) : '') + '</span></div>';
-    }).join('');
-    var hasPi = qs.some(function (q) { return q.isPersonalData; });
 
     var others = db.searchEvents({ organizerId: o.id }).filter(function (x) { return x.id !== e.id; }).slice(0, 4);
     var priceText = f.priceLabel(db.priceRange(e.id));
@@ -188,13 +180,6 @@ NMT.ready(function (db, ui) {
 
           '<div class="ev-body">' +
             '<section class="flow-sec"><h2 class="flow-h">説明</h2><p class="ev-desc">' + esc(e.body) + '</p></section>' +
-            '<section class="flow-sec"><h2 class="flow-h">申込時に聞かれること</h2>' + qRows +
-              '<div class="box box--gray" style="margin-top:16px"><dl class="kv">' +
-                '<dt>Who</dt><dd>回答を見る人：' + esc(o.displayName) + ' の運営メンバーのみ</dd>' +
-                '<dt>Keep</dt><dd>保持期間：イベント終了から ' + esc(e.answerRetentionDays) + ' 日</dd>' +
-                (hasPi ? '<dt>Purpose</dt><dd>利用目的：' + esc(e.dataUsePurpose || '（未設定）') + '</dd>' : '') +
-              '</dl></div>' +
-            '</section>' +
             (function () {
               // 参加者のあだ名を公開する設定のイベントだけ（10/8：既定は主催者のみ）
               var pa = db.publicAttendees(e.id);

@@ -37,6 +37,8 @@ html,body{margin:0;height:100%;background:#fff;color:var(--black);font:14px/1.7 
 @media (prefers-reduced-motion:reduce){#flat .hang{animation:none}}
 body.is-flat #flat{display:flex}
 body.is-flat #stage{display:none}
+/* チケットサイトのトップに埋め込んだとき（スマホ）：名札を小さくし、背景の大きな文字を出す（Figma SP 01 Top） */
+@media (max-width:767px){body.is-embed #flat{padding-top:56px}body.is-embed #flat .strap{height:120px;top:-100px}body.is-embed #flat .hang{transform-origin:50% -100px}body.is-embed #flat canvas{width:min(24vw,96px)}body.is-embed #flat .holder{padding:30px 6px 6px}body.is-embed #flat .holder::after{top:24px}body.is-embed #flat .holes{top:7px;height:12px}body.is-embed #flat .holes i,body.is-embed #flat .holes b{height:12px}body.is-embed #flat .holes i{width:12px}body.is-embed #flat .holes b{width:30px;margin-left:-15px}body.is-embed #bgName{display:block;bottom:10px}body.is-embed .namefield{top:10px;width:30vw}body.is-embed .namefield input{font-size:15px}}
 @media (max-width:720px){.namefield{right:16px;top:16px;width:36vw}#flat{padding-top:110px}#flat canvas{width:min(46vw,200px)}#bgName{display:none}}
 /* ?copy= で背景の大きな文字をキャッチコピーに差し替える（日本語は Noto Sans JP の太字・句読点で折り返す） */
 body.has-copy #bgName{font:900 9vw/1.1 "Noto Sans JP",sans-serif;letter-spacing:-.04em;color:var(--copy,var(--black))}
@@ -278,6 +280,8 @@ function initThree() {
 const input = document.getElementById('nameInput');
 const hint = document.getElementById('hint');
 const bgName = document.getElementById('bgName');
+// iframe で埋め込まれているとき（チケットサイトのトップ）
+if (window.self !== window.top) document.body.classList.add('is-embed');
 const flatCard = document.getElementById('flatCard');
 // 表示は自動判定。確認用に ?view=3d / ?view=flat で固定できる
 const mode = ['3d', 'flat'].includes(new URLSearchParams(location.search).get('view')) ? new URLSearchParams(location.search).get('view') : 'auto';

@@ -65,6 +65,22 @@
     return search + '<a class="mytickets" href="' + url('mypage') + '">My Tickets</a>' +
       (compact ? '<a href="' + url('mypage') + '" aria-label="マイページ"><img class="avatar" src="assets/avatar.svg" alt=""></a>' : '');
   }
+  // スマホ用メニュー（767px 以下でナビ・My Tickets の代わりに出す。Figma SP の三本線）
+  function spMenuButton() {
+    return '<button class="sp-menu-btn" type="button" aria-expanded="false" aria-controls="sp-menu" aria-label="メニューを開く" data-sp-menu-btn><span></span><span></span><span></span></button>';
+  }
+  function spMenu() {
+    var u = db() && db().currentUser();
+    var onLogin = location.pathname.split('/').pop() === PAGES.login;
+    var links = [['ホーム', url('top')], ['イベント', url('events')], ['カレンダー', url('calendar')], ['メディア', url('media')], ['主催者の方へ', organizerEntry()]];
+    return '<nav class="sp-menu" id="sp-menu" aria-label="メニュー" hidden data-sp-menu>' +
+      links.map(function (l) { return '<a class="sp-menu__link" href="' + l[1] + '">' + l[0] + '</a>'; }).join('') +
+      '<div class="sp-menu__foot">' +
+        '<a class="mytickets" href="' + url('mypage') + '">My Tickets</a>' +
+        (u || onLogin ? '' : ('<a class="sp-menu__sub" href="' + url('login', { next: location.pathname.split('/').pop() + location.search }) + '">ログイン</a>')) +
+      '</div>' +
+    '</nav>';
+  }
   function headerDefault() {
     return '' +
       '<header class="header">' +
@@ -76,8 +92,9 @@
             '<a href="' + url('media') + '">ガイド</a>' +
             '<a href="' + url('media') + '">ニュース</a>' +
           '</nav>' +
-          '<div class="header__right">' + rightParticipant(false) + '</div>' +
+          '<div class="header__right">' + rightParticipant(false) + spMenuButton() + '</div>' +
         '</div>' +
+        spMenu() +
       '</header>';
   }
   function organizerEntry() {
@@ -99,8 +116,9 @@
             '<a class="header-v2__logo" href="' + url('top') + '">NEXT MOVE</a>' +
             '<nav class="header-v2__tabs" aria-label="メイン">' + tabHtml + '</nav>' +
           '</div>' +
-          '<div class="header-v2__right">' + rightParticipant(true) + '</div>' +
+          '<div class="header-v2__right">' + rightParticipant(true) + spMenuButton() + '</div>' +
         '</div>' +
+        spMenu() +
       '</header>';
   }
   // 主催者ヘッダーで扱う団体（?org= → ?id= のイベントの主催者 → ログイン中の人の最初の団体）
@@ -281,6 +299,25 @@
         } }]
       }).then(function (v) { if (v) ui.toast('通報を受け付けました。運営が確認します'); return v; });
     },
+    // 日付の選択に「カレンダーで選ぶ…」を足す。選ぶとカレンダーが開き、決めた日（YYYY-MM-DD）を onPick に渡す
+    calendarPick: function (select, onPick, min) {
+      var field = select.parentNode;
+      var input = document.createElement('input');
+      input.type = 'date'; input.className = 'date-pick'; input.tabIndex = -1;
+      input.setAttribute('aria-hidden', 'true');
+      if (min) input.min = min;
+      field.appendChild(input);
+      var prev = select.value;
+      ['focus', 'pointerdown'].forEach(function (t) { select.addEventListener(t, function () { if (select.value !== 'pick') prev = select.value; }); });
+      select.addEventListener('change', function () {
+        if (select.value !== 'pick') { prev = select.value; return; }
+        select.value = prev;
+        input.value = ''; // 前と同じ日を選び直しても change が出るように
+        try { input.showPicker(); } catch (e) { input.focus(); input.click(); }
+      });
+      input.addEventListener('change', function () { if (input.value) onPick(input.value); });
+      return input;
+    },
     // リンクのコピー（10/8：シェアはリンクのコピーだけ）
     copyLink: function (href) {
       var text = href || location.href;
@@ -326,6 +363,18 @@
       var menu = document.querySelector('[data-org-menu]');
       sw.addEventListener('click', function (ev) { ev.stopPropagation(); menu.hidden = !menu.hidden; sw.setAttribute('aria-expanded', String(!menu.hidden)); });
       document.addEventListener('click', function () { menu.hidden = true; sw.setAttribute('aria-expanded', 'false'); });
+    }
+    var mb = document.querySelector('[data-sp-menu-btn]');
+    if (mb) {
+      var sm = document.querySelector('[data-sp-menu]');
+      var setMenu = function (open) {
+        sm.hidden = !open; mb.setAttribute('aria-expanded', String(open));
+        mb.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+        document.body.classList.toggle('is-sp-menu-open', open);
+      };
+      mb.addEventListener('click', function () { setMenu(sm.hidden); });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !sm.hidden) { setMenu(false); mb.focus(); } });
+      window.addEventListener('resize', function () { if (window.innerWidth > 767 && !sm.hidden) setMenu(false); });
     }
     demoBar();
     started = true;
