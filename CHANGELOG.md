@@ -2,6 +2,11 @@
 
 このプロジェクトの主な変更を記録します（[Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) 準拠）。
 
+## [2026-12-11]
+
+### Added
+- DB 提供元と認証ライブラリの比較 `docs/db-provider-decision.md`（DEV-9）。東京リージョン・Hyperdrive の公式手順・行ロック・復元・月額・個人情報の保存先で Supabase・Neon・RDS・Prisma Postgres を比べ、Supabase（東京）を提案。Google ログインは自前の Session 表を維持し、非推奨になった `arctic` を `oauth4webapi` に置き換える案（nmj-tickets #21 で置き換え済み）。
+
 ## [2026-12-10]
 
 ### Added
